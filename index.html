@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Zishan</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: red;
+            font-weight: bold;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            transition: transform 0.2s;
+            min-width: 100px;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            margin-right: 20px;
+        }
+
+        #noBtn {
+            background-color: #590d22;
+            color: white;
+            position: absolute;
+        }
+
+        #status-box {
+            margin-top: 50px;
+            color: #ff4d6d;
+            font-weight: bold;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Will You Be My Valentine, Zishan?</h1>
+        
+        <button id="yesBtn" class="btn" onclick="celebrate()">Yes</button>
+        <button id="noBtn" class="btn">No</button>
+
+        <div id="status-box"></div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const statusBox = document.getElementById('status-box');
+
+        // The "Dodge" Logic
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // The "Invalid Input" Logic for a Coder
+        noBtn.addEventListener('click', () => {
+            statusBox.innerHTML = "Error: 403 - Forbidden Input. Try 'Yes' instead.";
+        });
+
+        function celebrate() {
+            document.body.innerHTML = `
+                <h1 style="color: #ff4d6d;">System Success! ❤️</h1>
+                <p style="font-size: 1.5rem;">Zishan has successfully updated to 'In Love' status.</p>
+                <div style="font-size: 5rem;">🎉🌹</div>
+            `;
+        }
+    </script>
+</body>
+</html>
